@@ -1,0 +1,350 @@
+/* PDFViewer.css - Styles for the PDF Viewer page */
+
+/* Root container */
+.pdf-viewer {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(255, 193, 7, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 152, 0, 0.08) 0%, transparent 50%),
+        linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: var(--text-primary);
+}
+
+.dark .pdf-viewer {
+    background:
+        radial-gradient(circle at 20% 50%, rgba(255, 193, 7, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(255, 152, 0, 0.12) 0%, transparent 50%),
+        linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: var(--text-primary);
+}
+
+.pdf-viewer-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+/* Toolbar */
+.pdf-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    gap: 0.5rem;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 193, 7, 0.25);
+    border-radius: 12px;
+    padding: 0.5rem;
+}
+
+.toolbar-left,
+.toolbar-center,
+.toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.toolbar-btn {
+    background: rgba(0, 0, 0, 0.6);
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: all 0.2s ease;
+    border: 1px solid rgba(255, 193, 7, 0.25);
+}
+
+.toolbar-btn:hover {
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #000000;
+}
+
+.toolbar-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.page-info,
+.zoom-info {
+    font-size: 0.9rem;
+}
+
+.page-jump input {
+    width: 4rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.6);
+    color: var(--text-primary);
+}
+
+/* PDF content */
+.pdf-content {
+    flex: 1;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 1rem;
+}
+
+.pdf-content .react-pdf__Document {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+}
+
+.react-pdf__Page {
+    display: block;
+}
+
+.react-pdf__Page canvas {
+    margin: 0 auto;
+    box-shadow: var(--shadow-lg);
+    border-radius: 12px;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 640px) {
+    .pdf-viewer-container {
+        padding: 0.5rem;
+    }
+    .pdf-toolbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+    .toolbar-left .book-info h2 {
+        font-size: 1.1rem;
+    }
+    .toolbar-left .book-info p {
+        font-size: 0.9rem;
+    }
+    .page-jump input {
+        width: 3rem;
+    }
+    .pdf-content {
+        padding: 0.5rem;
+    }
+    .summary-panel {
+        width: 100%;
+    }
+}
+
+/* Loading spinner */
+.pdf-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.spinner {
+    border: 4px solid rgba(255, 255, 255, 0.2);
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 2rem;
+    height: 2rem;
+    animation: spin 1s linear infinite;
+    margin-bottom: 0.5rem;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Summary panel */
+.summary-panel {
+    position: static;
+    width: 100%;
+    max-height: 40vh;
+    background: rgba(0, 0, 0, 0.7);
+    box-shadow: 0 -2px 24px rgba(0, 0, 0, 0.4);
+    padding: 1rem;
+    overflow-y: auto;
+    z-index: 1000;
+    border-top: 1px solid rgba(255, 193, 7, 0.3);
+}
+
+.summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.summary-close {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--text-primary);
+}
+
+.summary-body {
+    white-space: pre-wrap;
+}
+
+/* Error and loading containers */
+.loading-container,
+.error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+}
+
+/* Book info */
+.book-info h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.book-info p {
+    margin: 0.25rem 0 0;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+/* Gesture Control Sidebar */
+.gesture-sidebar {
+    width: 320px;
+    background: rgba(26, 27, 35, 0.95);
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    backdrop-filter: blur(10px);
+    color: white;
+    overflow-y: auto;
+}
+
+.control-group {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    position: relative;
+}
+
+.control-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 15px;
+    display: block;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+#video-container {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    background: black;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #333;
+}
+
+#gesture-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+}
+
+#blink-counter-overlay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 243, 255, 0.2);
+    border: 1px solid #00f3ff;
+    color: #00f3ff;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 18px;
+    text-shadow: 0 0 5px #00f3ff;
+}
+
+.hud-overlay {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    pointer-events: none;
+}
+
+.bar-bg {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+#eye-bar {
+    width: 0%;
+    height: 100%;
+    background: #00f3ff;
+    transition: width 0.1s;
+}
+
+.gesture-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #333;
+    background: #1a1b23;
+    color: white;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gesture-btn:hover {
+    background: #252630;
+}
+
+.gesture-btn.active {
+    border-color: #00f3ff;
+    background: rgba(0, 243, 255, 0.1);
+    color: #00f3ff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+}
+
+.gesture-status {
+    font-size: 12px;
+    padding: 10px;
+    text-align: center;
+    color: #00f3ff;
+    font-family: monospace;
+    font-weight: bold;
+    min-height: 1.5em;
+}
